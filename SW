@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skolaris — Quality Learning. Easy Access.</title>
+  <meta name="description" content="Skolaris helps students and teachers find free, curriculum-aligned learning resources in one place. Built for low-bandwidth, mobile-first access." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#111827;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --line:#1f2937;
+      --brand:#22c55e;
+      --brand2:#60a5fa;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max: 1050px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(96,165,250,.20), transparent 55%),
+                  radial-gradient(900px 700px at 80% 0%, rgba(34,197,94,.18), transparent 50%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ max-width:var(--max); margin:0 auto; padding:0 18px; }
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.72);
+      border-bottom:1px solid rgba(31,41,55,.8);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.95));
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links{
+      display:flex; align-items:center; gap:14px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .nav-links a{ padding:10px 10px; border-radius:12px; }
+    .nav-links a:hover{ background: rgba(255,255,255,.06); color:var(--text); }
+
+    .nav-cta{ display:flex; gap:10px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:600;
+      font-size:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      cursor:pointer;
+      transition: transform .05s ease, background .2s ease, border-color .2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{ background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.16); }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.95));
+      border-color: transparent;
+      color:#06101a;
+    }
+    .btn-primary:hover{ filter:saturate(1.05) brightness(1.02); }
+
+    .mobile-toggle{
+      display:none;
+      width:40px; height:40px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+    }
+
+    /* Hero */
+    header{
+      padding:48px 0 18px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: rgba(17,24,39,.70);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      color: var(--muted);
+      font-size:13px;
+      border: 1px solid rgba(255,255,255,.08);
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.12;
+      letter-spacing:-.6px;
+    }
+    .lead{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 65ch;
+    }
+    .hero-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+
+    .stats{
+      display:grid; gap:12px;
+      height:100%;
+    }
+    .stat{
+      background: rgba(17,24,39,.70);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .stat b{ display:block; font-size:14px; margin-bottom:4px; }
+    .stat span{ color: var(--muted); font-size:13px; }
+
+    /* Sections */
+    section{ padding: 26px 0; }
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin-bottom:12px;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(20px, 2.6vw, 28px);
+      letter-spacing:-.3px;
+    }
+    .sub{
+      color: var(--muted);
+      margin: 6px 0 0;
+      font-size:14px;
+      max-width: 70ch;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 6;
+      background: rgba(17,24,39,.70);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h3{ margin:0 0 8px; font-size:16px; }
+    .card p{ margin:0; color: var(--muted); font-size:14px; }
+    .list{
+      margin:10px 0 0;
+      padding-left:18px;
+      color: var(--muted);
+      font-size:14px;
+    }
+    .list li{ margin:6px 0; }
+
+    .pillrow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .pill{
+      font-size:13px;
+      color: var(--muted);
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      padding:7px 10px;
+      border-radius:999px;
+    }
+
+    .steps .card{ grid-column: span 6; }
+    .stepnum{
+      width:30px; height:30px; border-radius:12px;
+      display:inline-flex; align-items:center; justify-content:center;
+      margin-bottom:10px;
+      font-weight:800;
+      color:#06101a;
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(96,165,250,.95));
+    }
+
+    .full{ grid-column: span 12; }
+
+    /* Footer */
+    footer{
+      padding: 28px 0 40px;
+      border-top: 1px solid rgba(31,41,55,.9);
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .foot{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:14px;
+      flex-wrap:wrap;
+    }
+    .foot a{ text-decoration:underline; text-underline-offset:3px; }
+
+    /* Mobile */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns:1fr; }
+      .card{ grid-column: span 12; }
+      .steps .card{ grid-column: span 12; }
+      .nav-links{ display:none; }
+      .mobile-toggle{ display:inline-flex; align-items:center; justify-content:center; }
+      .nav-cta{ display:none; }
+      .mobile-menu{
+        display:none;
+        padding: 10px 0 14px;
+        border-top: 1px solid rgba(255,255,255,.08);
+      }
+      .mobile-menu a{
+        display:block;
+        padding:12px 10px;
+        border-radius:14px;
+        color: var(--muted);
+      }
+      .mobile-menu a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+      .mobile-menu .btn{ width:100%; margin-top:10px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#home" aria-label="Skolaris home">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Skolaris</span>
+        </a>
+
+        <div class="nav-links" role="navigation" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#resources">Resources</a>
+          <a href="#how">How it Works</a>
+          <a href="#founder">Founder</a>
+          <a href="#partners">Partners</a>
+          <a href="#impact">Impact</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn" href="#resources">Explore Resources</a>
+          <a class="btn btn-primary" href="#partner">Partner With Us</a>
+        </div>
+
+        <button class="mobile-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+        <a href="#about">About</a>
+        <a href="#resources">Resources</a>
+        <a href="#how">How it Works</a>
+        <a href="#founder">Founder</a>
+        <a href="#partners">Partners</a>
+        <a href="#impact">Impact</a>
+        <a class="btn" href="#resources">Explore Resources</a>
+        <a class="btn btn-primary" href="#partner">Partner With Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="kicker">Student-led • Mobile-first • Low data</div>
+          <h1>Quality Learning. Easy Access.</h1>
+          <p class="lead">
+            Skolaris helps students and teachers find free, curriculum-aligned learning resources in one place.
+            Built for real classrooms, including low-bandwidth environments.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#resources">Explore Resources</a>
+            <a class="btn" href="#partner">Partner With Us</a>
+          </div>
+          <div class="pillrow" aria-label="Highlights">
+            <span class="pill">Curriculum-aligned</span>
+            <span class="pill">Low-data access</span>
+            <span class="pill">Teacher-reviewed</span>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="Key points">
+          <div class="stat">
+            <b>The Problem</b>
+            <span>Free content exists, but many classrooms cannot discover or use it.</span>
+          </div>
+          <div class="stat">
+            <b>What We Do</b>
+            <span>Curate trusted resources and organize them for classroom use.</span>
+          </div>
+          <div class="stat">
+            <b>Where We Work</b>
+            <span>Piloted with government school teachers and students in Jharkhand and Bihar.</span>
+          </div>
+        </div>
+      </div>
+
+      <section aria-label="Problem and solution overview">
+        <div class="grid">
+          <div class="card">
+            <h3>The Problem</h3>
+            <p>Millions miss out on quality learning resources due to access and discovery barriers.</p>
+            <ul class="list">
+              <li>Lack of awareness of trusted sources</li>
+              <li>Poor or inconsistent internet connectivity</li>
+              <li>Content that does not match school syllabi</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What Skolaris Does</h3>
+            <p>We organize existing free resources with teacher input, designed for mobile and low data use.</p>
+            <ul class="list">
+              <li>Curriculum alignment</li>
+              <li>Mobile-first, low-data access</li>
+              <li>Simple, classroom-ready formats</li>
+            </ul>
+            <p style="margin-top:10px; color: var(--muted); font-size:14px;">
+              We do not create content. We improve access to it.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About Skolaris</h2>
+            <p class="sub">We exist to bridge the access and discovery gap in free education resources.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Our Belief</h3>
+            <p>Every child can learn and succeed with the right tools and support.</p>
+          </div>
+          <div class="card">
+            <h3>Why We Exist</h3>
+            <p>Students fall behind not because they lack ability, but because they lack access to relevant and reliable learning resources.</p>
+          </div>
+          <div class="card full">
+            <h3>Our Approach</h3>
+            <ul class="list">
+              <li>Aggregates free and open-license resources</li>
+              <li>Works alongside teachers</li>
+              <li>Strengthens public education systems</li>
+            </ul>
+            <p style="margin-top:10px; color:var(--muted); font-size:14px;">We believe better access leads to better learning.</p>
+          </div>
+          <div class="card">
+            <h3>Where We Work</h3>
+            <p>Piloted with government school teachers and students in Jharkhand and Bihar, focusing on primary and middle school education.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Resources</h2>
+            <p class="sub">One platform for trusted, classroom-ready learning.</p>
+          </div>
+          <a class="btn" href="#partner">Get Involved</a>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>What You Will Find</h3>
+            <ul class="list">
+              <li>Curriculum-aligned content</li>
+              <li>Easy-to-understand explanations</li>
+              <li>Mobile-friendly formats</li>
+              <li>Optimized for low data use</li>
+            </ul>
+            <p style="margin-top:10px; color:var(--muted); font-size:14px;">Reviewed and organized with teacher input.</p>
+          </div>
+
+          <div class="card">
+            <h3>Subjects</h3>
+            <div class="pillrow">
+              <span class="pill">Mathematics</span>
+              <span class="pill">Science</span>
+              <span class="pill">English</span>
+            </div>
+
+            <h3 style="margin-top:14px;">Digital Skills</h3>
+            <div class="pillrow">
+              <span class="pill">Computer basics</span>
+              <span class="pill">Typing</span>
+              <span class="pill">Coding fundamentals</span>
+            </div>
+
+            <h3 style="margin-top:14px;">Creative Learning</h3>
+            <div class="pillrow">
+              <span class="pill">Storytelling</span>
+              <span class="pill">Public speaking</span>
+            </div>
+
+            <h3 style="margin-top:14px;">Exam Preparation</h3>
+            <div class="pillrow">
+              <span class="pill">Practice worksheets</span>
+              <span class="pill">Revision materials</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="steps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How It Works</h2>
+            <p class="sub">A simple system designed for real classroom use.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="stepnum">1</div>
+            <h3>Source</h3>
+            <p>We identify trusted, free resources from platforms like NCERT, DIKSHA, and Khan Academy.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">2</div>
+            <h3>Align</h3>
+            <p>Teachers map resources to government school curricula to match classroom needs.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">3</div>
+            <h3>Design</h3>
+            <p>Built for mobile use, low data consumption, and simple navigation.</p>
+          </div>
+          <div class="card">
+            <div class="stepnum">4</div>
+            <h3>Improve</h3>
+            <p>Classroom feedback helps us continuously improve the platform.</p>
+          </div>
+
+          <div class="card full">
+            <h3>What We Are Not</h3>
+            <ul class="list">
+              <li>Not a coaching or tuition service</li>
+              <li>Not a content creation platform</li>
+              <li>Not a replacement for teachers</li>
+            </ul>
+            <p style="margin-top:10px; color:var(--muted); font-size:14px;">Skolaris supports classrooms by improving access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section id="founder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Founder</h2>
+            <p class="sub">Student-led work focused on systems and access.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card full">
+            <h3>Atharva Gautam</h3>
+            <p>
+              STEM student at The British School, New Delhi.
+              Through tutoring and learning across India and Kenya, Atharva observed that education gaps are often caused by access, not ability.
+              Skolaris is his effort to make quality learning resources easier to reach in low-resource settings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Partners and Mentors</h2>
+            <p class="sub">Education is a shared responsibility. We collaborate to expand access.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Mentor</h3>
+            <p><b>Kamana Singh</b><br/>Government school teacher with 20+ years of experience in underserved communities across Jharkhand.</p>
+            <p style="margin-top:10px;">She supports Skolaris through curriculum guidance and classroom insights.</p>
+          </div>
+          <div class="card" id="partner">
+            <h3>Partner With Us</h3>
+            <p>We collaborate with:</p>
+            <ul class="list">
+              <li>Schools and NGOs</li>
+              <li>Teachers</li>
+              <li>EdTech organizations</li>
+              <li>Volunteers</li>
+            </ul>
+            <div class="hero-actions">
+              <!-- Replace these hrefs with real links -->
+              <a class="btn btn-primary" href="mailto:hello@skolaris.org?subject=Partnership%20interest%20-%20Skolaris">Email Us</a>
+              <a class="btn" href="#resources">Explore Resources</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Project and Impact</h2>
+            <p class="sub">Open learning access by improving discoverability and usability.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card full">
+            <h3>Open Learning Access</h3>
+            <p>
+              Skolaris is a bilingual, low-bandwidth platform that brings together free, government-approved learning resources for Classes 1 to 8.
+              The focus is on discoverability and access, not content creation.
+            </p>
+            <p style="margin-top:10px;">
+              Piloted in Jharkhand and Bihar, the platform continues to evolve through real classroom use.
+              Impact stories will be shared as the project scales.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <span class="logo" aria-hidden="true"></span>
+            <b style="color:var(--text);">Skolaris</b>
+          </div>
+          <div>Quality learning access, designed for real classrooms.</div>
+        </div>
+        <div>
+          <div><b style="color:var(--text);">Quick Links</b></div>
+          <div style="margin-top:8px; display:grid; gap:6px;">
+            <a href="#resources">Explore Resources</a>
+            <a href="#partner">Partner With Us</a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px; border-top:1px solid rgba(255,255,255,.08); padding-top:14px;">
+        © <span id="year"></span> Skolaris. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+
+    btn?.addEventListener('click', () => {
+      const isOpen = menu.style.display === 'block';
+      menu.style.display = isOpen ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.textContent = isOpen ? '☰' : '✕';
+    });
+
+    // Close mobile menu when clicking a link
+    menu?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.style.display = 'none';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '☰';
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
